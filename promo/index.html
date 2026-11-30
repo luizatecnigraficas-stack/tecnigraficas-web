@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/icon-180.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Promo del mes · Tecnigráficas</title>
+<meta name="description" content="La promo del mes de Tecnigráficas, empresa familiar de publicidad e impresión en Popayán. Pasa las páginas y pide por WhatsApp.">
+<meta property="og:title" content="Promo del mes · Tecnigráficas">
+<meta property="og:description" content="Pasa las páginas y pide por WhatsApp.">
+<meta property="og:image" content="https://sastecnigraficas.com/hero-promo.webp">
+<meta name="theme-color" content="#EC008C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cian:#00AEEF;--magenta:#EC008C;--amarillo:#FFF200;--negro:#1A1A1A;--suave:#3A3A3A;--borde:2.5px solid #1A1A1A;--display:'Poppins',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{min-height:100vh;background:#FDE1F0;color:var(--negro);font-family:var(--body);-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(circle at 12% 8%,#DDF4FD 0 120px,transparent 121px),radial-gradient(circle at 92% 30%,#FFFBC4 0 140px,transparent 141px),radial-gradient(circle at 8% 88%,#FFFBC4 0 90px,transparent 91px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto;padding:14px 16px 0}
+.top img{height:38px;width:auto;display:block}
+.top a.back{font-family:var(--display);font-weight:800;font-size:13px;color:var(--negro);text-decoration:none;border:var(--borde);border-radius:999px;padding:7px 13px;background:#fff;box-shadow:3px 3px 0 var(--cian)}
+header.hd{max-width:760px;margin:0 auto;padding:18px 16px 6px;text-align:center}
+.cinta{display:inline-block;background:var(--negro);color:var(--amarillo);font-family:var(--display);font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;transform:rotate(-2deg)}
+h1{margin:10px 0 4px;font-family:var(--display);font-weight:900;font-size:clamp(30px,8vw,52px);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+h1 .m{color:var(--magenta)}
+.sub{margin:0 auto;max-width:440px;font-size:16px;line-height:1.45;color:var(--suave)}
+main{max-width:760px;margin:0 auto;padding:12px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:16px}
+/* Libro */
+.book{position:relative;width:min(100%,520px,calc((100svh - 250px) * var(--ar,.707)));aspect-ratio:var(--ar,.707);perspective:2200px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+.sheet{position:absolute;inset:0;border:var(--borde);border-radius:6px 16px 16px 6px;overflow:hidden;background:#fff;box-shadow:8px 8px 0 var(--negro)}
+.sheet img,.leaf img{width:100%;height:100%;object-fit:contain;display:block;background:#fff;-webkit-user-drag:none}
+.sheet::after{content:"";position:absolute;left:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent);pointer-events:none}
+.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;z-index:3;will-change:transform;pointer-events:none}
+.leaf .face{position:absolute;inset:0;border:var(--borde);border-radius:6px 16px 16px 6px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff}
+.leaf .back{transform:rotateY(180deg);background:linear-gradient(90deg,#f2f2f2,#fff 40%,#ececec)}
+.leaf .back::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(236,0,140,.08),transparent 60%)}
+.leaf .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.25));opacity:0}
+.sheet .dim{position:absolute;inset:0;background:rgba(0,0,0,.28);opacity:0;pointer-events:none}
+.leaf.go-next{animation:flipNext .72s cubic-bezier(.45,.05,.3,1) forwards}
+.leaf.go-prev{animation:flipPrev .72s cubic-bezier(.45,.05,.3,1) forwards}
+.leaf.go-next .shade{animation:shadeIn .72s ease forwards}
+.leaf.go-prev .shade{animation:shadeOut .72s ease forwards}
+.dim.on-next{animation:dimOut .72s ease forwards}
+.dim.on-prev{animation:dimIn .72s ease forwards}
+@keyframes flipNext{0%{transform:rotateY(0)}100%{transform:rotateY(-180deg)}}
+@keyframes flipPrev{0%{transform:rotateY(-180deg)}100%{transform:rotateY(0)}}
+@keyframes shadeIn{0%{opacity:0}60%{opacity:1}100%{opacity:.6}}
+@keyframes shadeOut{0%{opacity:.6}40%{opacity:1}100%{opacity:0}}
+@keyframes dimOut{0%{opacity:.5}100%{opacity:0}}
+@keyframes dimIn{0%{opacity:0}100%{opacity:.5}}
+.corner{position:absolute;right:-2px;bottom:-2px;width:46px;height:46px;z-index:4;pointer-events:none;background:linear-gradient(135deg,transparent 50%,#e9e9e9 50%,#fff 75%);border-top-left-radius:6px;box-shadow:-2px -2px 4px rgba(0,0,0,.12);animation:peek 2.4s ease-in-out infinite}
+@keyframes peek{0%,100%{width:30px;height:30px}50%{width:48px;height:48px}}
+.corner.off{display:none}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+.arrow{width:52px;height:52px;border:var(--borde);border-radius:50%;background:#fff;font-family:var(--display);font-weight:900;font-size:24px;line-height:1;cursor:pointer;box-shadow:4px 4px 0 var(--cian);transition:transform .12s,box-shadow .12s;color:var(--negro)}
+.arrow:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--cian)}
+.arrow:disabled{opacity:.35;cursor:default;box-shadow:none}
+.count{min-width:86px;text-align:center;font-family:var(--display);font-weight:800;font-size:15px}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.dots button{width:10px;height:10px;border-radius:50%;border:2px solid var(--negro);background:#fff;padding:0;cursor:pointer}
+.dots button.on{background:var(--magenta);width:24px;border-radius:999px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;border:var(--borde);border-radius:999px;background:#fff;padding:8px 14px;font-family:var(--display);font-weight:800;font-size:13px;cursor:pointer;color:var(--negro);text-decoration:none}
+.cta{width:100%;max-width:520px;display:grid;gap:12px;margin-top:4px}
+.cta p{margin:0;text-align:center;font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 16px;border:var(--borde);border-radius:20px;text-decoration:none;color:var(--negro);font-family:var(--display);font-weight:800;font-size:17px;background:var(--t);box-shadow:6px 6px 0 var(--c);transition:transform .12s,box-shadow .12s}
+.wa:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--c)}
+.wa svg{width:24px;height:24px}
+.empty{width:min(100%,520px);border:var(--borde);border-radius:22px;background:#fff;box-shadow:8px 8px 0 var(--negro);padding:26px 20px;text-align:center}
+.empty img{width:170px;height:auto}
+.empty strong{display:block;font-family:var(--display);font-weight:900;font-size:22px;text-transform:uppercase;margin:6px 0}
+.loading{font-family:var(--display);font-weight:800;padding:60px 0}
+.hidden{display:none!important}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(26,26,26,.92);overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:56px 10px 20px}
+.zoom img{width:min(1100px,100%);height:auto;border-radius:8px;background:#fff}
+.zoom button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:var(--borde);background:var(--amarillo);font-size:22px;font-weight:900;cursor:pointer}
+footer{text-align:center;font-size:13px;color:var(--suave);padding:0 16px 30px}
+footer a{color:var(--negro);font-weight:700}
+@media (prefers-reduced-motion:reduce){.leaf.go-next,.leaf.go-prev{animation-duration:.01s}.corner{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/"><img src="/logo-web.webp" alt="Tecnigráficas" width="640" height="155"></a><a class="back" href="/">Ver la página web</a></div>
+<header class="hd">
+  <span class="cinta">★ Promo del mes ★</span>
+  <h1 id="title">Promo <span class="m">del mes</span></h1>
+  <p class="sub" id="subtitle">Pasa las páginas y pídela por WhatsApp.</p>
+</header>
+<main>
+  <div class="loading" id="loading">Cargando la promo…</div>
+  <div class="book hidden" id="book" role="region" aria-label="Revista de promociones. Toca a la derecha para pasar la página.">
+    <div class="sheet" id="under"><img id="underImg" alt=""><div class="dim" id="dim"></div></div>
+    <div class="leaf hidden" id="leaf"><div class="face"><img id="leafFront" alt=""><div class="shade"></div></div><div class="face back"></div></div>
+    <div class="corner" id="corner"></div>
+  </div>
+  <div class="nav hidden" id="nav">
+    <button class="arrow" id="prev" type="button" aria-label="Página anterior">‹</button>
+    <span class="count" id="count">1 / 1</span>
+    <button class="arrow" id="next" type="button" aria-label="Página siguiente">›</button>
+  </div>
+  <div class="dots hidden" id="dots"></div>
+  <div class="tools hidden" id="tools">
+    <button class="chipbtn" type="button" id="zoomBtn">🔍 Ver en grande</button>
+    <button class="chipbtn" type="button" id="soundBtn" aria-pressed="true">🔊 Sonido</button>
+    <button class="chipbtn" type="button" id="shareBtn">📤 Compartir</button>
+  </div>
+  <div class="empty hidden" id="empty">
+    <img src="/donfer-saluda.webp" alt="Don Fer saludando" width="420" height="415">
+    <strong>¡La nueva promo viene en camino!</strong>
+    <p class="sub">Mientras tanto, escríbenos y te contamos qué hay este mes.</p>
+  </div>
+  <div class="cta" id="cta">
+    <p>¿Te gustó? ¡Pídela!</p>
+  </div>
+</main>
+<footer>Tecnigráficas · Popayán · <a href="/links">Todos nuestros enlaces</a></footer>
+<div class="zoom hidden" id="zoom" role="dialog" aria-label="Página en grande"><button type="button" id="zoomClose" aria-label="Cerrar">×</button><img id="zoomImg" alt=""></div>
+<script>
+(()=>{
+const URL_DB="https://kqrfcdfygskzhsdzzcze.supabase.co",KEY="sb_publishable_KfkIr6TlW6ivuT5cD0g9Kg_EuZwDKJ9";
+const LINK="https://sastecnigraficas.com/promo";
+const $=id=>document.getElementById(id);
+const img=p=>`${URL_DB}/storage/v1/object/public/promo/${p.split("/").map(encodeURIComponent).join("/")}`;
+let pages=[],i=0,busy=false,sound=true,actx=null;
+try{sound=localStorage.getItem("promoSonido")!=="0"}catch(e){}
+
+const WA_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
+function renderCta(){
+  const ppl=[["Mara","573122526244","#00AEEF","#DDF4FD"],["Luiza","573193451013","#FFF200","#FFFBC4"]];
+  if(Math.random()<.5)ppl.reverse();
+  const box=$("cta");box.querySelectorAll("a.wa").forEach(a=>a.remove());
+  ppl.forEach(([n,num,c,t])=>{const a=document.createElement("a");a.className="wa";a.target="_blank";a.rel="noopener";a.style.setProperty("--c",c);a.style.setProperty("--t",t);a.dataset.num=num;a.dataset.n=n;a.innerHTML=`${WA_ICON}<span>Pedir por WhatsApp a ${n}</span>`;box.appendChild(a)});
+  updateWa();
+}
+function updateWa(){
+  const msg=pages.length?`Hola, Tecnigráficas. Vi la promo del mes (página ${i+1}) y quiero pedir: `:"Hola, Tecnigráficas. ¿Cuál es la promo de este mes?";
+  document.querySelectorAll("a.wa").forEach(a=>{a.href=`https://wa.me/${a.dataset.num}?text=${encodeURIComponent(msg)}`;const sp=a.querySelector("span");if(sp)sp.textContent=`${pages.length?"Pedir":"Escribir"} por WhatsApp a ${a.dataset.n}`});
+}
+
+function swish(){
+  if(!sound)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const d=.55,len=Math.floor(actx.sampleRate*d),buf=actx.createBuffer(1,len,actx.sampleRate),ch=buf.getChannelData(0);
+    for(let k=0;k<len;k++){const t=k/len;const env=Math.pow(Math.sin(Math.PI*Math.min(1,t*1.25)),1.6)*(1-t*.5);ch[k]=(Math.random()*2-1)*env*(.6+.4*Math.random())}
+    const src=actx.createBufferSource();src.buffer=buf;
+    const bp=actx.createBiquadFilter();bp.type="bandpass";bp.Q.value=.7;bp.frequency.setValueAtTime(900,actx.currentTime);bp.frequency.linearRampToValueAtTime(3200,actx.currentTime+d*.7);
+    const g=actx.createGain();g.gain.value=.35;
+    src.connect(bp).connect(g).connect(actx.destination);src.start();
+  }catch(e){}
+}
+
+function preload(k){if(pages[k]){const im=new Image();im.src=img(pages[k].p)}}
+function show(k){
+  i=k;$("underImg").src=img(pages[i].p);$("underImg").alt=`Promo, página ${i+1} de ${pages.length}`;
+  $("count").textContent=`${i+1} / ${pages.length}`;
+  $("prev").disabled=i===0;$("next").disabled=i===pages.length-1;
+  $("corner").classList.toggle("off",i===pages.length-1);
+  [...$("dots").children].forEach((b,j)=>b.classList.toggle("on",j===i));
+  preload(i+1);preload(i-1);updateWa();
+}
+function go(k){
+  if(busy||k===i||k<0||k>=pages.length)return;
+  busy=true;swish();
+  const leaf=$("leaf"),dim=$("dim"),fwd=k>i;
+  if(fwd){ $("leafFront").src=img(pages[i].p); show(k); dim.className="dim on-next"; leaf.className="leaf go-next"; }
+  else { $("leafFront").src=img(pages[k].p); dim.className="dim on-prev"; leaf.className="leaf go-prev"; }
+  const done=()=>{leaf.className="leaf hidden";dim.className="dim";if(!fwd)show(k);busy=false};
+  leaf.addEventListener("animationend",done,{once:true});
+  setTimeout(()=>{if(busy)done()},1100);
+}
+
+function bind(){
+  $("next").onclick=()=>go(i+1);$("prev").onclick=()=>go(i-1);
+  const book=$("book");let sx=null,sy=0,moved=false;
+  book.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;moved=false});
+  book.addEventListener("pointermove",e=>{if(sx!==null&&Math.abs(e.clientX-sx)>10)moved=true});
+  book.addEventListener("pointerup",e=>{
+    if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(dx<0?i+1:i-1);return}
+    if(!moved){const r=book.getBoundingClientRect();go(e.clientX-r.left>r.width*.4?i+1:i-1)}
+  });
+  book.addEventListener("pointercancel",()=>{sx=null});
+  document.addEventListener("keydown",e=>{if(!$("zoom").classList.contains("hidden")){if(e.key==="Escape")closeZoom();return}if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
+  $("zoomBtn").onclick=()=>{$("zoomImg").src=img(pages[i].p);$("zoom").classList.remove("hidden");document.body.style.overflow="hidden"};
+  $("zoomClose").onclick=closeZoom;$("zoom").addEventListener("click",e=>{if(e.target.id==="zoom")closeZoom()});
+  const sb=$("soundBtn");const paint=()=>{sb.textContent=sound?"🔊 Sonido":"🔇 Sin sonido";sb.setAttribute("aria-pressed",String(sound))};paint();
+  sb.onclick=()=>{sound=!sound;try{localStorage.setItem("promoSonido",sound?"1":"0")}catch(e){}paint();if(sound)swish()};
+  $("shareBtn").onclick=async()=>{
+    const t=document.title;
+    if(navigator.share){try{await navigator.share({title:t,text:"Mira la promo del mes de Tecnigráficas:",url:LINK});return}catch(e){if(e&&e.name==="AbortError")return}}
+    window.open(`https://wa.me/?text=${encodeURIComponent("Mira la promo del mes de Tecnigráficas: "+LINK)}`,"_blank","noopener");
+  };
+}
+function closeZoom(){$("zoom").classList.add("hidden");document.body.style.overflow=""}
+
+async function init(){
+  renderCta();bind();
+  try{
+    const r=await fetch(`${URL_DB}/rest/v1/web_promo?id=eq.1&select=title,subtitle,pages,updated_at`,{headers:{apikey:KEY,Authorization:`Bearer ${KEY}`}});
+    if(!r.ok)throw new Error(r.status);
+    const row=(await r.json())[0]||{};
+    pages=Array.isArray(row.pages)?row.pages.filter(p=>p&&p.p):[];
+    if(row.title){const t=String(row.title).trim();const sp=t.lastIndexOf(" ");$("title").innerHTML="";if(sp>0){$("title").append(t.slice(0,sp)+" ");const m=document.createElement("span");m.className="m";m.textContent=t.slice(sp+1);$("title").append(m)}else $("title").textContent=t;document.title=`${t} · Tecnigráficas`}
+    if(row.subtitle)$("subtitle").textContent=row.subtitle;
+  }catch(e){console.error(e);pages=[]}
+  $("loading").classList.add("hidden");
+  if(!pages.length){$("empty").classList.remove("hidden");$("cta").querySelector("p").textContent="Escríbenos";updateWa();return}
+  const f=pages[0];if(f.w&&f.h)$("book").style.setProperty("--ar",(f.w/f.h).toFixed(4));
+  $("dots").innerHTML=pages.map((_,j)=>`<button type="button" aria-label="Ir a la página ${j+1}"></button>`).join("");
+  [...$("dots").children].forEach((b,j)=>b.onclick=()=>go(j));
+  ["book","nav","tools"].forEach(id=>$(id).classList.remove("hidden"));
+  if(pages.length>1)$("dots").classList.remove("hidden");else{$("nav").classList.add("hidden");$("corner").classList.add("off")}
+  show(0);
+}
+window.__promo={go,get i(){return i},get n(){return pages.length}};
+init();
+})();
+</script>
+</body>
+</html>
