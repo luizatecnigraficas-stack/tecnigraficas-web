@@ -18,7 +18,7 @@
 html,body{margin:0;overflow-x:clip}
 body{min-height:100vh;background:#FDE1F0;color:var(--negro);font-family:var(--body);-webkit-font-smoothing:antialiased;
  background-image:radial-gradient(circle at 12% 8%,#DDF4FD 0 120px,transparent 121px),radial-gradient(circle at 92% 30%,#FFFBC4 0 140px,transparent 141px),radial-gradient(circle at 8% 88%,#FFFBC4 0 90px,transparent 91px)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:0 auto;padding:14px 16px 0}
+.top{display:flex;align-items:center;justify-content:flex-start;gap:10px;max-width:760px;margin:0 auto;padding:14px 16px 0}
 .top img{height:38px;width:auto;display:block}
 .top a.back{font-family:var(--display);font-weight:800;font-size:13px;color:var(--negro);text-decoration:none;border:var(--borde);border-radius:999px;padding:7px 13px;background:#fff;box-shadow:3px 3px 0 var(--cian)}
 header.hd{max-width:760px;margin:0 auto;padding:18px 16px 6px;text-align:center}
@@ -82,7 +82,7 @@ footer a{color:var(--negro);font-weight:700}
 </style>
 </head>
 <body>
-<div class="top"><a href="/"><img src="/logo-web.webp" alt="Tecnigráficas" width="640" height="155"></a><a class="back" href="/">Ver la página web</a></div>
+<div class="top"><a href="/"><img src="/logo-web.webp" alt="Tecnigráficas" width="640" height="155"></a><a class="back" href="/" style="margin-left:auto">Ver la página web</a></div>
 <header class="hd">
   <span class="cinta">★ Promo del mes ★</span>
   <h1 id="title">Promo <span class="m">del mes</span></h1>
@@ -219,5 +219,6 @@ window.__promo={go,get i(){return i},get n(){return pages.length}};
 init();
 })();
 </script>
+<script src="/menu.js" defer></script>
 </body>
 </html>
