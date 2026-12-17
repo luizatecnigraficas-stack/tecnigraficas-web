@@ -315,7 +315,7 @@ function abrir(code){
 }
 function arranque(){
   var d=S.data,cx=ctx(d);
-  if(!cx.hayPar&&d.miembros.length>=3&&ls('viaje.pp.skip.'+S.code)!=='1')return parejasSheet();
+  if(!cx.hayPar&&!esTecno(d.grupo.nombre)&&d.miembros.length>=3&&ls('viaje.pp.skip.'+S.code)!=='1')return parejasSheet();
   maybeYo();
 }
 function maybeYo(){if(!S.me&&ls('viaje.me.skip.'+S.code)!=='1')preguntarYo();}
