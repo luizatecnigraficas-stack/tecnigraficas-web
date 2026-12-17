@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Unbounded:wght@800&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#26224a;--mut:#8b87a8;--bg:#f5f3fc;--card:#fff;--line:#eeeaf8;--violet:#7c6cf0;--ok:#16a06a;--debe:#e2563b;--grad:linear-gradient(135deg,#9b8cff 0%,#7c6cf0 55%,#6a58e6 100%);--sh:0 6px 22px rgba(100,80,200,.09)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -177,6 +177,21 @@ body.tecno .toast{background:#ff2bd6;color:#fff}
 body.tecno input::placeholder{color:#6d6490}
 body.tecno .spin{color:#a59cc9}
 .gasto .em.tecno-tile{background:linear-gradient(135deg,#1a0f2e,#2b0f45)!important;box-shadow:0 0 14px #ff3df266,inset 0 0 0 1px #ff3df255}
+/* ---------- tema cumpleaños (grupos "Cumple ...") ---------- */
+body.cumple{--ink:#3a1f2b;--mut:#a07c88;--bg:#fff7ef;--line:#ffe3d6;--violet:#ff5a7e;--grad:linear-gradient(135deg,#ffb347 0%,#ff6f91 55%,#c86bfa 100%);--sh:0 6px 22px rgba(255,111,145,.12)}
+html.cumple{background:#fff7ef}
+body.cumple{background:radial-gradient(circle at 12% 8%,#ffd6e0 0 3px,transparent 4px),radial-gradient(circle at 78% 14%,#ffe08a 0 4px,transparent 5px),radial-gradient(circle at 40% 22%,#b8e8ff 0 3px,transparent 4px),radial-gradient(circle at 90% 40%,#d9c2ff 0 3px,transparent 4px),radial-gradient(circle at 6% 52%,#ffe08a 0 3px,transparent 4px),radial-gradient(circle at 60% 70%,#ffd6e0 0 4px,transparent 5px),#fff7ef;background-size:240px 240px;background-attachment:fixed}
+body.cumple .gtitle{font-family:"Pacifico","Nunito",cursive;font-weight:400;font-size:36px;color:#ff5a7e;letter-spacing:0}
+body.cumple .code{background:#ffe6ec;color:#ff5a7e}
+body.cumple .hero2{box-shadow:0 16px 32px rgba(255,111,145,.35)}
+body.cumple .hero2:before{background:radial-gradient(circle,#fff6 0 3px,transparent 4px) 0 0/22px 22px;border-radius:0;width:100%;height:100%;right:0;top:0;opacity:.7;animation:confeti 6s linear infinite}
+@keyframes confeti{to{background-position:0 220px}}
+body.cumple .chip.on{background:#ffe6ec;border-color:#ff5a7e;color:#d63c62}
+body.cumple .seg,body.cumple .mi,body.cumple .resumen{background:#fff0f3}
+body.cumple .mi .tile{background:#ffe6ec}
+body.cumple .btn.ghost{color:#ff5a7e;border-color:#ffd0dc}
+body.cumple .bar{background:repeating-linear-gradient(135deg,#ffeef2 0 6px,#fff6f8 6px 12px)}
+.gasto .em.cumple-tile{background:linear-gradient(135deg,#ffe08a,#ffb3c7)!important}
 </style>
 </head>
 <body>
@@ -253,15 +268,18 @@ function byKey(cx,k){for(var i=0;i<cx.U.length;i++)if(cx.U[i].key===k)return cx.
 
 /* ---------- temas por grupo ---------- */
 function esTecno(n){return /pegasi/i.test(String(n||''));}
+function esCumple(n){return /cumple/i.test(String(n||''));}
 function tema(n){
-  var t=esTecno(n);document.body.classList.toggle('tecno',t);document.documentElement.classList.toggle('tecno',t);
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t?'#0b0816':'#f5f3fc');
+  var t=esTecno(n),c=!t&&esCumple(n);
+  [['tecno',t],['cumple',c]].forEach(function(x){document.body.classList.toggle(x[0],x[1]);document.documentElement.classList.toggle(x[0],x[1]);});
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t?'#0b0816':(c?'#fff7ef':'#f5f3fc'));
 }
 
 /* ---------- inicio ---------- */
 function emG(g){
   if(/pizza/i.test(g.nombre))return '🍕';
   if(esTecno(g.nombre))return '🪩';
+  if(esCumple(g.nombre))return '🎂';
   var EM=['🌴','🏖️','🎉','🍹','🚗','✈️'],n=0;for(var i=0;i<g.codigo.length;i++)n+=g.codigo.charCodeAt(i);return EM[n%EM.length];
 }
 function home(){
@@ -289,7 +307,7 @@ function cargarGrupos(){
     var box=document.getElementById('glist');if(!box||S.code)return;
     if(!l||!l.length){box.innerHTML='<div class="card empty" style="padding:22px">Aún no hay grupos. Crea el primero 👇</div>';return;}
     box.innerHTML=l.map(function(g,i){
-      return '<div class="gasto" data-a="entrar" data-c="'+esc(g.codigo)+'"><div class="em'+(esTecno(g.nombre)?' tecno-tile':'')+'" style="background:'+PAST[i%PAST.length]+'">'+emG(g)+'</div><div class="mid"><div class="d">'+esc(g.nombre)+'</div><div class="s">'+esc(g.miembros||'')+'</div></div>'+
+      return '<div class="gasto" data-a="entrar" data-c="'+esc(g.codigo)+'"><div class="em'+(esTecno(g.nombre)?' tecno-tile':(esCumple(g.nombre)?' cumple-tile':''))+'" style="background:'+PAST[i%PAST.length]+'">'+emG(g)+'</div><div class="mid"><div class="d">'+esc(g.nombre)+'</div><div class="s">'+esc(g.miembros||'')+'</div></div>'+
         '<div class="m">'+fmt(g.total)+'<small>'+g.gastos+(g.gastos===1?' gasto':' gastos')+'</small></div></div>';
     }).join('');
   }).catch(function(e){
@@ -315,7 +333,7 @@ function abrir(code){
 }
 function arranque(){
   var d=S.data,cx=ctx(d);
-  if(!cx.hayPar&&!esTecno(d.grupo.nombre)&&d.miembros.length>=3&&ls('viaje.pp.skip.'+S.code)!=='1')return parejasSheet();
+  if(!cx.hayPar&&!esTecno(d.grupo.nombre)&&!esCumple(d.grupo.nombre)&&d.miembros.length>=3&&ls('viaje.pp.skip.'+S.code)!=='1')return parejasSheet();
   maybeYo();
 }
 function maybeYo(){if(!S.me&&ls('viaje.me.skip.'+S.code)!=='1')preguntarYo();}
@@ -344,7 +362,7 @@ function grupo(){
   var h='<main class="wrap"><div class="topbar"><button class="rbtn" data-a="salir" aria-label="Ver todos los grupos">←</button><div class="topr"><button class="rbtn" data-a="parejas" aria-label="Parejas">💞</button><button class="rbtn" data-a="invitar" aria-label="Invitar">📲</button></div></div>'+
     '<div class="greet">'+(S.me?'Hola, '+esc(nombre(d,S.me))+' 👋':'Hola 👋')+'</div><div class="gtitle">'+esc(d.grupo.nombre)+'</div>'+
     '<div class="gmeta"><span class="code">'+esc(d.grupo.codigo)+'</span><span>'+esc(sub)+'</span></div>'+
-    '<div class="hero2"><div class="havs">'+avs+'</div><div class="hk">'+(esTecno(d.grupo.nombre)?'Total de la rumba 🎧':'Total del viaje')+'</div><div class="htot">'+fmt(total)+'</div><div class="hpill">'+pill+'</div></div>';
+    '<div class="hero2"><div class="havs">'+avs+'</div><div class="hk">'+(esTecno(d.grupo.nombre)?'Total de la rumba 🎧':(esCumple(d.grupo.nombre)?'Total del cumple 🎉':'Total del viaje'))+'</div><div class="htot">'+fmt(total)+'</div><div class="hpill">'+pill+'</div></div>';
   h+=S.tab==='gastos'?vistaGastos(d,cx):(S.tab==='saldos'?vistaSaldos(d,cx,net):vistaResumen(d,cx,total));
   h+='</main><nav class="nav">'+
     '<button class="nb'+(S.tab==='gastos'?' on':'')+'" data-a="tab" data-t="gastos">🧾<span>Gastos</span></button>'+
@@ -357,7 +375,7 @@ function grupo(){
 }
 
 function vistaGastos(d,cx){
-  if(!d.gastos.length)return '<div class="card empty"><span class="big">'+(esTecno(d.grupo.nombre)?'🪩':'🍕')+'</span>Todavía no hay gastos.<br>Toca el <b>＋</b> y anota el primero.</div>';
+  if(!d.gastos.length)return '<div class="card empty"><span class="big">'+(esTecno(d.grupo.nombre)?'🪩':(esCumple(d.grupo.nombre)?'🎂':'🍕'))+'</span>Todavía no hay gastos.<br>Toca el <b>＋</b> y anota el primero.</div>';
   var presentes={};d.gastos.forEach(function(g){presentes[g.categoria||'Otro']=1;});
   var h='<div class="fchips"><button class="fc'+(S.filtro?'':' on')+'" data-a="filtro" data-c="">Todos</button>'+
     CATS.filter(function(c){return presentes[c[1]];}).map(function(c){return '<button class="fc'+(S.filtro===c[1]?' on':'')+'" data-a="filtro" data-c="'+c[1]+'">'+c[0]+' '+c[1]+'</button>';}).join('')+'</div>';
