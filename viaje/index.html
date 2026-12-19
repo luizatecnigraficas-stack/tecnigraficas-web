@@ -280,7 +280,7 @@ function emG(g){
   if(/pizza/i.test(g.nombre))return '🍕';
   if(esTecno(g.nombre))return '🪩';
   if(esCumple(g.nombre))return '🎂';
-  var EM=['🌴','🏖️','🎉','🍹','🚗','✈️'],n=0;for(var i=0;i<g.codigo.length;i++)n+=g.codigo.charCodeAt(i);return EM[n%EM.length];
+  var EM=['🌴','🏖️','🎉','🍹','🚗','✈️'],n=0,cc=String(g.codigo||g.id||g.nombre);for(var i=0;i<cc.length;i++)n+=cc.charCodeAt(i);return EM[n%EM.length];
 }
 function home(){
   S.code=null;S.data=null;S.raw='';tema('');
@@ -288,7 +288,7 @@ function home(){
   '<h2 style="margin:6px 4px 12px">Grupos</h2><div id="glist"><div class="card empty" style="padding:22px">Buscando grupos…</div></div>'+
   '<div class="card" style="margin-top:6px;padding:4px"><button class="mi" data-a="togglecrear" style="margin:0;background:none"><span class="tile">🌴</span><span style="flex:1">Crear un grupo nuevo</span><span id="chev" style="font-size:22px;color:var(--violet)">＋</span></button><div id="crearbox" style="display:none;padding:6px 14px 14px"><input id="gn" placeholder="Nombre (ej. Viaje a Cartagena)" maxlength="60">'+
   '<label>Quiénes van</label><div id="nm"><input class="pn" placeholder="Tú" maxlength="30"><input class="pn" placeholder="Persona 2" maxlength="30"><input class="pn" placeholder="Persona 3" maxlength="30"><input class="pn" placeholder="Persona 4" maxlength="30"></div>'+
-  '<button class="btn ghost" id="addn" style="margin-bottom:10px">+ Otra persona</button><button class="btn" id="crear">Crear grupo</button>'+
+  '<button class="btn ghost" id="addn" style="margin-bottom:10px">+ Otra persona</button><label>🔒 Clave del grupo</label><input id="gpin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Ej. 27 (2 a 6 números)"><button class="btn" id="crear">Crear grupo</button>'+
   '<small class="fine">Después podrás unir a las parejas para que cuenten como una sola cuenta.</small></div></div></main>';
   cargarGrupos();
   document.getElementById('addn').onclick=function(){var i=document.createElement('input');i.className='pn';i.placeholder='Otra persona';i.maxLength=30;document.getElementById('nm').appendChild(i);i.focus();};
@@ -297,8 +297,10 @@ function home(){
     var ms=[].slice.call(document.querySelectorAll('.pn')).map(function(x){return x.value.trim();}).filter(Boolean);
     if(!n)return toast('Ponle nombre al grupo');
     if(ms.length<2)return toast('Pon al menos 2 personas');
+    var pin=document.getElementById('gpin').value.trim();
+    if(!/^[0-9]{2,6}$/.test(pin))return toast('Ponle una clave de 2 a 6 números');
     var b=this;b.disabled=true;
-    rpc('viaje_crear_grupo',{p_nombre:n,p_miembros:ms}).then(function(r){abrir(r.codigo);}).catch(function(e){b.disabled=false;toast(e.message);});
+    rpc('viaje_crear_grupo',{p_nombre:n,p_miembros:ms,p_pin:pin}).then(function(r){abrir(r.codigo);}).catch(function(e){b.disabled=false;toast(e.message);});
   };
 }
 function cargarGrupos(){
@@ -307,6 +309,8 @@ function cargarGrupos(){
     var box=document.getElementById('glist');if(!box||S.code)return;
     if(!l||!l.length){box.innerHTML='<div class="card empty" style="padding:22px">Aún no hay grupos. Crea el primero 👇</div>';return;}
     box.innerHTML=l.map(function(g,i){
+      if(g.privado){var k=ls('viaje.k.'+g.id);
+        return '<div class="gasto" data-a="'+(k?'entrar':'clave')+'" data-c="'+esc(k||'')+'" data-id="'+esc(g.id)+'" data-n="'+esc(g.nombre)+'"><div class="em'+(esTecno(g.nombre)?' tecno-tile':(esCumple(g.nombre)?' cumple-tile':''))+'" style="background:'+PAST[i%PAST.length]+'">'+emG(g)+'</div><div class="mid"><div class="d">'+esc(g.nombre)+'</div><div class="s">'+(k?'🔓 Ya entraste desde este celular':'🔒 Privado · toca y pon la clave')+'</div></div><div class="m" style="font-size:20px">'+(k?'›':'🔒')+'</div></div>';}
       return '<div class="gasto" data-a="entrar" data-c="'+esc(g.codigo)+'"><div class="em'+(esTecno(g.nombre)?' tecno-tile':(esCumple(g.nombre)?' cumple-tile':''))+'" style="background:'+PAST[i%PAST.length]+'">'+emG(g)+'</div><div class="mid"><div class="d">'+esc(g.nombre)+'</div><div class="s">'+esc(g.miembros||'')+'</div></div>'+
         '<div class="m">'+fmt(g.total)+'<small>'+g.gastos+(g.gastos===1?' gasto':' gastos')+'</small></div></div>';
     }).join('');
@@ -321,7 +325,7 @@ function abrir(code){
   rpc('viaje_estado',{p_codigo:code}).then(function(d){
     if(!d){toast('No encontré ese código');ls('viaje.code',null);try{history.replaceState(null,'',location.pathname);}catch(e){}return home();}
     S.code=d.grupo.codigo;S.data=d;S.raw=JSON.stringify(d);S.tab='gastos';
-    ls('viaje.code',S.code);try{history.replaceState(null,'','#'+S.code);}catch(e){}
+    ls('viaje.code',S.code);if(d.grupo.id)ls('viaje.k.'+d.grupo.id,S.code);try{history.replaceState(null,'','#'+S.code);}catch(e){}
     var me=ls('viaje.me.'+S.code);
     S.me=(me&&d.miembros.some(function(m){return m.id===me;}))?me:null;
     grupo();arranque();
@@ -430,10 +434,24 @@ function vistaResumen(d,cx,total){
   return h+'</div>';
 }
 
+function claveSheet(id,nom){
+  abrirSheet('<h3>🔒 '+esc(nom)+'</h3><p class="sub">Este grupo es privado. Pon la clave para entrar.</p><input id="pinin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Clave" autocomplete="off"><button class="btn" id="pinok">Entrar</button>');
+  var i=document.getElementById('pinin'),b=document.getElementById('pinok');setTimeout(function(){i.focus();},250);
+  function go(){var v=i.value.trim();if(!v)return toast('Escribe la clave');b.disabled=true;
+    rpc('viaje_entrar',{p_id:id,p_pin:v}).then(function(r){b.disabled=false;if(r&&r.codigo){cerrarSheet();abrir(r.codigo);}else{i.value='';toast((r&&r.error)||'Clave incorrecta');}}).catch(function(e){b.disabled=false;toast(e.message);});}
+  b.onclick=go;i.onkeydown=function(e){if(e.key==='Enter')go();};
+}
+function pinSheet(){
+  abrirSheet('<h3>🔒 Clave del grupo</h3><p class="sub">Con clave, el grupo sale privado en la lista y hay que ponerla para entrar. El link de invitación sigue entrando directo.</p><input id="pinnew" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Nueva clave (2 a 6 números)" autocomplete="off"><button class="btn" id="pinsave">Guardar clave</button><div class="gap"></div><button class="btn soft" id="pinoff">Quitar la clave</button>');
+  function save(v){rpc('viaje_definir_pin',{p_codigo:S.code,p_pin:v}).then(function(){cerrarSheet();toast(v?'Clave guardada 🔒':'Clave quitada');}).catch(function(e){toast(e.message);});}
+  document.getElementById('pinsave').onclick=function(){var v=document.getElementById('pinnew').value.trim();if(!/^[0-9]{2,6}$/.test(v))return toast('La clave debe ser de 2 a 6 números');save(v);};
+  document.getElementById('pinoff').onclick=function(){save('');};
+}
 function grupoSheet(){
   abrirSheet('<h3>Grupo 👥</h3><p class="sub">'+esc(S.data.grupo.nombre)+' · código <b>'+esc(S.code)+'</b></p>'+
     '<button class="mi" data-a="invitar"><span class="tile">📲</span>Invitar por WhatsApp</button>'+
     '<button class="mi" data-a="parejas"><span class="tile">💞</span>Parejas</button>'+
+    '<button class="mi" data-a="pin"><span class="tile">🔒</span>Clave del grupo</button>'+
     '<button class="mi" data-a="yo"><span class="tile">👤</span>¿Quién eres?</button>'+
     '<button class="mi" data-a="salir"><span class="tile">🚪</span>Ver todos los grupos</button>');
 }
@@ -602,6 +620,8 @@ document.addEventListener('click',function(e){
   var a=t.getAttribute('data-a');
   if(a==='tab'){S.tab=t.getAttribute('data-t');window.scrollTo(0,0);grupo();}
   else if(a==='entrar'){abrir(t.getAttribute('data-c'));}
+  else if(a==='clave'){claveSheet(t.getAttribute('data-id'),t.getAttribute('data-n'));}
+  else if(a==='pin'){pinSheet();}
   else if(a==='recargar'){home();}
   else if(a==='togglecrear'){var bx=document.getElementById('crearbox'),ab=bx.style.display==='none';bx.style.display=ab?'block':'none';document.getElementById('chev').textContent=ab?'−':'＋';if(ab){var gn=document.getElementById('gn');setTimeout(function(){gn.focus();bx.scrollIntoView({behavior:'smooth',block:'nearest'});},50);}}
   else if(a==='filtro'){S.filtro=t.getAttribute('data-c');grupo();}
