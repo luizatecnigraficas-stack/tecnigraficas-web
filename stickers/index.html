@@ -52,6 +52,32 @@ h1 span{display:inline-block;background:var(--amarillo);border:var(--borde);bord
 footer{text-align:center;font-size:13px;padding:0 16px 30px;color:#3A3A3A}
 footer a{color:var(--negro);font-weight:700}
 noscript img{display:block;max-width:540px;width:100%;margin:12px auto;border:var(--borde)}
+.calc{max-width:980px;margin:34px auto 0;padding:0 14px}
+.calc .box{background:#fff;border:var(--borde);border-radius:26px;box-shadow:6px 6px 0 var(--negro);padding:22px 18px}
+.calc h2{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(22px,4.6vw,32px);line-height:1.1;text-transform:uppercase;text-align:center}
+.calc .lead{text-align:center;margin:8px auto 0;max-width:620px;font-size:16px;line-height:1.4}
+.paso{font-family:var(--display);font-weight:800;font-size:15px;margin:20px 0 10px;text-align:center}
+.tams{display:flex;justify-content:center;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.tam{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font-family:var(--display);font-weight:800;font-size:15px;color:var(--negro);padding:6px;border-radius:16px}
+.tam .c{border-radius:50%;border:var(--borde);background:#fff;display:flex;align-items:center;justify-content:center}
+.tam[aria-pressed="true"] .c{background:var(--amarillo);box-shadow:3px 3px 0 var(--negro)}
+.tam[aria-pressed="true"]{outline:3px solid var(--magenta);outline-offset:2px}
+.pliegos{max-width:620px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-top:6px}
+.pl{border:var(--borde);border-radius:20px;padding:12px 10px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pl.rec{box-shadow:0 0 0 4px var(--magenta)}
+.pl .nom{font-family:var(--display);font-weight:900;font-size:16px;border-radius:999px;padding:3px 12px;border:2px solid var(--negro)}
+.pl .hoja{width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:60px}
+.pl svg{display:block;height:auto}
+.pl .cant{font-family:var(--display);font-weight:900;font-size:clamp(20px,4.4vw,30px);line-height:1}
+.pl .cant small{font-size:13px;font-weight:700}
+.pl .pre{font-weight:700;font-size:15px}
+.pl .cu{font-size:13px;color:#3A3A3A}
+.pl .x{font-size:12px;font-weight:700;background:#F2F2F2;border-radius:8px;padding:3px 8px}
+.necesito{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.necesito input{width:120px;font:700 18px var(--body);padding:10px 12px;border:var(--borde);border-radius:14px;text-align:center}
+.reco{text-align:center;font-size:16px;line-height:1.45;margin:12px auto 0;max-width:640px;min-height:24px}
+.reco b{font-family:var(--display)}
+@media(max-width:520px){.pliegos{gap:6px}.pl{padding:10px 5px;border-radius:16px}.pl .pre{font-size:13px}.pl .cu,.pl .x{font-size:11px}}
 </style>
 </head>
 <body>
@@ -82,8 +108,27 @@ noscript img{display:block;max-width:540px;width:100%;margin:12px auto;border:va
     <button type="button" id="next" aria-label="Página siguiente">&#8250;</button>
   </div>
   <p class="tip">Desliza o toca la esquina de la hoja para pasar la página.</p>
+  <p style="text-align:center;margin:14px 0 0"><a class="btn" href="#calc-t">¿Cuántos stickers me salen? Calcúlalo</a></p>
 </main>
 
+<section class="calc" aria-labelledby="calc-t">
+<div class="box">
+  <h2 id="calc-t">¿Cuántos stickers me salen?</h2>
+  <p class="lead">El pliego es la hoja donde imprimimos tus stickers. Entre más pequeño el sticker, más caben en la hoja. El Plus trae el doble del Lite y el Ultra cuatro veces el Lite.</p>
+  <div class="paso">1. Escoge el tamaño de tu sticker</div>
+  <div class="tams" role="group" aria-label="Tamaño del sticker">
+    <button type="button" class="tam" data-t="6" aria-pressed="false"><span class="c" style="width:84px;height:84px">6 × 6</span>6 × 6 cm</button>
+    <button type="button" class="tam" data-t="5" aria-pressed="true"><span class="c" style="width:70px;height:70px">5 × 5</span>5 × 5 cm</button>
+    <button type="button" class="tam" data-t="4" aria-pressed="false"><span class="c" style="width:56px;height:56px">4 × 4</span>4 × 4 cm</button>
+  </div>
+  <div class="paso">2. Mira cuántos te salen en cada pliego</div>
+  <div class="pliegos" id="pliegos" aria-live="polite"></div>
+  <div class="paso">3. ¿Cuántos stickers necesitas?</div>
+  <div class="necesito"><label for="cuantos">Necesito</label><input id="cuantos" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej: 200"><span>stickers</span></div>
+  <p class="reco" id="reco" aria-live="polite">Escribe la cantidad y te decimos qué pliego te sirve.</p>
+  <p class="tip" style="margin-top:6px">Cantidades aproximadas. Precios sin IVA.</p>
+</div>
+</section>
 <div class="cta">
   <a class="btn" href="https://wa.me/573122526244?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20stickers%20y%20quiero%20cotizar" target="_blank" rel="noopener">Cotizar con Mara</a>
   <a class="btn m" href="https://wa.me/573193451013?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20stickers%20y%20quiero%20cotizar" target="_blank" rel="noopener">Cotizar con Luiza</a>
@@ -115,6 +160,40 @@ noscript img{display:block;max-width:540px;width:100%;margin:12px auto;border:va
   next.addEventListener('click',function(){pf.flipNext()});
   document.addEventListener('keydown',function(e){if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')pf.flipPrev();if(e.key==='ArrowRight')pf.flipNext()});
   upd();
+})();
+</script>
+<script>
+(function(){
+  var P=[{n:'Lite',p:30000,bg:'#00AEEF',fg:'#1A1A1A',m:1},{n:'Plus',p:55000,bg:'#EC008C',fg:'#fff',m:2},{n:'Ultra',p:100000,bg:'#1A1A1A',fg:'#fff',m:4}];
+  var Q={6:[70,140,280],5:[100,200,400],4:[150,300,600]};
+  var G={6:[[7,10],[10,14],[14,20]],5:[[10,10],[10,20],[20,20]],4:[[10,15],[15,20],[20,30]]};
+  var cell={6:9,5:7.5,4:6};
+  var t=5,box=document.getElementById('pliegos'),inp=document.getElementById('cuantos'),reco=document.getElementById('reco');
+  function fmt(n){return '$'+Math.round(n).toLocaleString('es-CO')}
+  function hoja(c,r,cs,col,maxW){
+    var w=c*cs,h=r*cs,rad=cs*0.42,out='<svg viewBox="0 0 '+(w+4)+' '+(h+4)+'" style="width:'+maxW+'%" aria-hidden="true"><rect x="1" y="1" width="'+(w+2)+'" height="'+(h+2)+'" rx="3" fill="#fff" stroke="#1A1A1A" stroke-width="1.5"/>';
+    for(var i=0;i<c;i++)for(var j=0;j<r;j++)out+='<circle cx="'+(2+cs*i+cs/2)+'" cy="'+(2+cs*j+cs/2)+'" r="'+rad+'" fill="'+col+'"/>';
+    return out+'</svg>';
+  }
+  function draw(){
+    var need=parseInt(inp.value,10),rec=-1;
+    if(need>0){for(var k=0;k<3;k++){if(Q[t][k]>=need){rec=k;break}}}
+    var mc=G[t][2][0],maxW=G[t].map(function(g){return Math.round(g[0]/mc*100)}),html='';
+    P.forEach(function(p,k){
+      var g=G[t][k],q=Q[t][k];
+      html+='<div class="pl'+(k===rec?' rec':'')+'"><div class="nom" style="background:'+p.bg+';color:'+p.fg+'">'+p.n+'</div>'+
+      '<div class="hoja">'+hoja(g[0],g[1],cell[t],k===1?'#EC008C':(k===0?'#00AEEF':'#FFF200'),maxW[k])+'</div>'+
+      '<div class="cant">'+q+' <small>stickers</small></div><div class="pre">'+fmt(p.p)+'</div><div class="cu">≈ '+fmt(p.p/q)+' c/u</div>'+
+      (k>0?'<div class="x">'+p.m+' veces el Lite</div>':'<div class="x">El más pequeño</div>')+'</div>';
+    });
+    box.innerHTML=html;
+    if(!(need>0)){reco.textContent='Escribe la cantidad y te decimos qué pliego te sirve.';return}
+    if(rec>=0){reco.innerHTML='Para <b>'+need+'</b> stickers de '+t+' × '+t+' cm te sirve el <b>Pliego '+P[rec].n+'</b>: te salen '+Q[t][rec]+' por '+fmt(P[rec].p)+'.'}
+    else{var n=Math.ceil(need/Q[t][2]);reco.innerHTML='Para <b>'+need+'</b> stickers de '+t+' × '+t+' cm necesitas <b>'+n+' pliegos Ultra</b> ('+(n*Q[t][2])+' stickers). Escríbenos y te cotizamos.'}
+  }
+  document.querySelectorAll('.tam').forEach(function(b){b.addEventListener('click',function(){t=+b.dataset.t;document.querySelectorAll('.tam').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw()})});
+  inp.addEventListener('input',draw);
+  draw();
 })();
 </script>
 </body>
