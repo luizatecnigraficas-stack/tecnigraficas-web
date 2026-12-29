@@ -103,41 +103,11 @@ nav{width:min(100%,430px);display:grid;gap:14px}
       </a>
     </nav>
   </div>
-  <svg id="piso" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4C18-1 34 1 52 4 70 8 86 8 100 3V10H0Z" fill="#fbc707"/></svg>
+  <svg id="piso" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4C18-1 34 1 52 4 70 8 86 8 100 3V10H0Z" fill="#1e6549"/></svg>
 </header>
 
 <style>
-#pedido{background:var(--sol);padding:22px 0 60px}
-#pedido .caja{display:grid;gap:22px}
-#pedido p{margin:8px 0 0;font-weight:500;max-width:46ch}
-#lista{list-style:none;margin:0;padding:0;border-top:2px solid var(--cafe)}
-#lista li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;min-height:64px;border-bottom:2px solid var(--cafe);font-size:18px;font-weight:800;line-height:1.2}
-.mas{display:flex;align-items:center;gap:4px}
-.mas button{width:44px;height:44px;border:0;border-radius:50%;background:var(--cafe);color:#fff;font-size:24px;font-weight:700;line-height:1;transition:transform .15s}
-.mas button:active{transform:scale(.86)}
-.mas button:disabled{background:none;color:var(--cafe);box-shadow:inset 0 0 0 2px var(--cafe);opacity:.35;cursor:default}
-.mas output{width:38px;text-align:center;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
-#pedido :focus-visible{outline-color:var(--cafe)}
-#enviar{display:flex;justify-content:center;align-items:center;min-height:60px;margin-top:20px;padding:12px 24px;border-radius:14px 30px;background:var(--hoja);color:#fff;font-size:18px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 5px 0 var(--hojaosc);transition:transform .15s}
-#enviar:active{transform:translateY(4px);box-shadow:0 1px 0 var(--hojaosc)}
-#enviar.vacio{background:none;color:var(--cafe);box-shadow:inset 0 0 0 2px var(--cafe)}
-@media(min-width:860px){#pedido .caja{grid-template-columns:1fr 1.35fr;gap:56px;align-items:start}#pedido h2{font-size:48px}}
-</style>
-<section id="pedido">
-  <div class="caja">
-    <div>
-      <h2>Arma tu pedido</h2>
-      <p>Échale a la olla lo que quieras y te abrimos WhatsApp con el mensaje listo. Allá te confirman precio y entrega.</p>
-    </div>
-    <div>
-      <ul id="lista"></ul>
-      <a id="enviar" class="vacio" href="#lista">Agrega algo a la olla</a>
-    </div>
-  </div>
-</section>
-
-<style>
-#visita{background:var(--hoja);color:#fff;padding:52px 0 34px}
+#visita{background:var(--hoja);color:#fff;padding:26px 0 34px}
 #visita .caja{display:grid;gap:36px}
 #visita h2{color:var(--sol);margin-bottom:12px}
 #visita dl,#tels{margin:0;padding:0;list-style:none}
@@ -235,29 +205,6 @@ function destapa(){
 }
 olla.addEventListener('click',destapa);
 olla.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();destapa()}});
-
-/* Pedido */
-const MENU=['Tamales de pipián','Rosquillas','Hojaldras','Desayunos','Almuerzos'],cant=MENU.map(()=>0);
-$('#lista').innerHTML=MENU.map((m,i)=>`<li><span>${m}</span><span class="mas"><button type="button" data-i="${i}" data-s="-1" aria-label="Quitar ${m}" disabled>−</button><output id="c${i}">0</output><button type="button" data-i="${i}" data-s="1" aria-label="Agregar ${m}">+</button></span></li>`).join('');
-const enviar=$('#enviar');
-$('#lista').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const i=+b.dataset.i;cant[i]=Math.min(99,Math.max(0,cant[i]+ +b.dataset.s));
-  $('#c'+i).textContent=cant[i];b.parentNode.firstElementChild.disabled=!cant[i];
-  const tot=cant.reduce((a,c)=>a+c,0);
-  enviar.classList.toggle('vacio',!tot);
-  enviar.textContent=tot?`Enviar por WhatsApp (${tot})`:'Agrega algo a la olla';
-  enviar.href=tot?'https://wa.me/573043657005?text='+encodeURIComponent('Hola, Ricuras Payanesas. Quiero pedir:\n'+MENU.map((m,k)=>cant[k]?`- ${cant[k]} × ${m}`:'').filter(Boolean).join('\n')+'\n¿Me confirman el precio y la entrega?'):'#lista';
-  if(+b.dataset.s>0&&!quieto.matches)vuela(b);
-});
-/* Un tamalito salta hacia arriba, rumbo a la olla */
-function vuela(b){
-  const r=b.getBoundingClientRect(),o=olla.getBoundingClientRect(),d=document.createElement('div');
-  d.innerHTML='<svg viewBox="0 0 40 30" width="40" height="30" aria-hidden="true"><path d="M3 9 8 3h24l5 6v12l-5 6H8l-5-6Z" fill="#1e6549" stroke="#100f0e" stroke-width="2.500" stroke-linejoin="round"/><path d="M20 3v24M3 15h34" stroke="#fff" stroke-width="2.200"/></svg>';
-  d.style.cssText=`position:fixed;left:${r.left+2}px;top:${r.top+7}px;z-index:9;pointer-events:none`;document.body.append(d);
-  const dx=o.left+o.width/2-r.left-20,dy=Math.max(-innerHeight,o.top-r.top);
-  d.animate([{transform:'none'},{transform:`translate(${dx*.4}px,${Math.min(dy,-120)*.75}px) rotate(-160deg) scale(1.15)`,offset:.55},{transform:`translate(${dx}px,${dy}px) rotate(-360deg) scale(.5)`,opacity:.2}],{duration:800,easing:'cubic-bezier(.3,.1,.5,1)'}).onfinish=()=>{d.remove();destapa()};
-}
 
 /* Abierto o cerrado, con la hora de Colombia */
 const HORA=[[450,720],[450,960],[450,960],[450,960],[450,960],[450,960],[450,930]],DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
